@@ -37,9 +37,9 @@ Now, there are shortcuts to run services that are built-in the python package. S
 
 Some services have dependencies that are not natively installed with the SIC package, since they are not necessary unless the service is being used. To install extra dependencies associated with a service, run `pip install social-interaction-cloud[SERVICE_NAME]`
 
-Some services require additional files (such as model files) that are not hosted in the repo. You must download the files and pass their paths in when you run the service. It is currently up to you where to place these.
+Some services, like DNN face detection/recognition, require additional files (such as model files) that are not hosted in the repo. You must download the files and pass their paths in as arguments when you run the service. It is currently up to you where to place these.
 
-All of the shortcuts, dependency install commands, and additional files are outlined here [here](https://socialrobotics.atlassian.net/wiki/spaces/CBSR/pages/2178973697/Available+services).
+All of the shortcuts, dependency install commands, and additional files for services are outlined here [here](https://socialrobotics.atlassian.net/wiki/spaces/CBSR/pages/2178973697/Available+services).
 
 ### Altogether
 

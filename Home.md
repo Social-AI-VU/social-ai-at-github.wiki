@@ -3,6 +3,7 @@
 ### Project Conventions:
 * We will utilize one main Roadmap project, plus separate projects for major features (such as Cloud/Multi-user, GOAL/MARBEL agent, etc.)
   * Not every feature needs its own project, but we should create new feature projects to focus on sub-issues that are more relevant to specific teams rather than for everyone as a whole.
+* Each feature project should have a designated team.
 * Issues on the board should be being actively worked on with someone assigned to them.
 
 ### Branching/Issue Conventions

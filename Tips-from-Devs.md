@@ -6,3 +6,11 @@ mini = Alphamini(ip="10.0.0.xxx", mini_id="00xxx", mini_password="alphago", bypa
 `
 
 When you do this you need to be sure that SIC is already installed and functional on the robot, because the code will assume so.
+
+
+### Rollback to a specific SIC version
+You can specify what SIC version you want to use by passing in the argument 'sic_version' when you initialize the device. You should also make sure it is the same version you have installed locally. Example:
+
+`
+mini = Alphamini(ip="10.0.0.xxx", mini_id="00xxx", mini_password="alphago", sic_version="2.0.24", redis_ip="10.0.0.yyy")
+`

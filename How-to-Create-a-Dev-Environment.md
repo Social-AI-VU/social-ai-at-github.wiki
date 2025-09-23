@@ -1,5 +1,3 @@
-# How to Create a Dev Environment
-
 ## Overview 
 
 Rather than installing the SIC framework from PyPi, you will clone the Git repo and install it onto a virtual environment in editable mode. This is so that you can develop within the applications repo while also making changes to the framework and see them immediately reflected in your application.

@@ -1,6 +1,8 @@
 # Table of Contents
-1. How to Create a Dev Environment
-2. Development Workflow for Adding SIC Features
+1. [How to Create a Dev Environment](#how-to-create-a-dev-environment)
+2. [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic)
+3. [How to Test Development Code on Robots](#how-to-test-development-code-on-robots)
+4. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
 
 # How to Create a Dev Environment
 
@@ -62,7 +64,7 @@ Tutorial on the development process of adding new features to SIC.
 8. Create pull requests for each branch.
 9. Wait for review, address comments as needed.
 
-# Testing Development Code on Robots
+# How to Test Development Code on Robots
 
 By default the robots use the most recent formal version of SIC (i.e. whatever is on the main branch of the social-interaction-cloud). However, say you make some changes to the framework code and you want to test it on a robot before pushing to the main branch. You can easily do this by passing in 'dev_test' and 'test_repo' arguments when you initialize your robot of choice within your application.
 

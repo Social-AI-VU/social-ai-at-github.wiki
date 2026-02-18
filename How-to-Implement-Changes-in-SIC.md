@@ -2,7 +2,8 @@
 1. [How to Create a Dev Environment](#how-to-create-a-dev-environment)
 2. [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic)
 3. [How to Test Development Code on Robots](#how-to-test-development-code-on-robots)
-4. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
+4. [Dev Checks](#dev-checks)
+5. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
 
 # How to Create a Dev Environment
 
@@ -83,6 +84,16 @@ I usually have two lines of code per robot in my applications that I will toggle
 `# Pepper(ip, dev_test=True)`
 
 If I make changes to the framework I make sure I uncomment the first line and comment the second so that the new framework code is installed. Once I do that, if I am only making changes to the application, I uncomment the second line and recomment the first.
+
+# Dev Checks
+
+Here are a list of things that devs should check before merging changes into the repository:
+
+1. No f-strings
+* Python 2 is incompatible with f-strings, which is used by the Naoqi robots. To ensure compatibility, all f-strings should be replaced using the format() method instead.
+2. No Unix utilities
+* Windows machines do not support Unix utilities like grep, awk, etc. so these should be avoided in any code.
+3. Make sure you edit `setup.py` of `social-interaction-cloud` if necessary to add entry points for services, extra packages, etc.
 
 # How to Work on Sphinx Documentation
 

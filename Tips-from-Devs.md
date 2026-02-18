@@ -16,4 +16,4 @@ mini = Alphamini(ip="10.0.0.xxx", mini_id="00xxx", mini_password="alphago", sic_
 `
 
 ### Testing your framework changes on a robot
-Please see [this page](https://github.com/Social-AI-VU/social-ai-at-github/wiki/Testing-Development-Code-on-Robots) for a more detailed tutorial.
+Please see [this page](https://github.com/Social-AI-VU/social-ai-at-github/wiki/How-to-Implement-Changes-in-SIC#how-to-test-development-code-on-robots) for a more detailed tutorial.

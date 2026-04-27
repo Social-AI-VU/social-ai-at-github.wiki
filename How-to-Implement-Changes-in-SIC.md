@@ -3,7 +3,7 @@
 2. [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic)
 3. [How to Test Development Code on Robots](#how-to-test-development-code-on-robots)
 4. [Dev Checks](#dev-checks)
-5. [How to Add New Devices to SIC] (#add-devices)
+5. [How to Add New Devices to SIC] (#how-to-add-new-devices-to-sic)
 6. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
 
 # How to Create a Dev Environment
@@ -97,6 +97,8 @@ Here are a list of things that devs should check before merging changes into the
 3. Make sure you edit `setup.py` of `social-interaction-cloud` if necessary to add entry points for services, extra packages, etc.
 
 # How to Add New Devices to SIC
+
+Before you begin you should follow [How to Create a Dev Environment](#how-to-create-a-dev-environment) and read through [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic) to get an idea of the process.
 
 Each device (whether it be Nao, Alphamini, or the Franka arm) is unique in how we create a SIC interface for it. 
 

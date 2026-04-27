@@ -3,7 +3,8 @@
 2. [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic)
 3. [How to Test Development Code on Robots](#how-to-test-development-code-on-robots)
 4. [Dev Checks](#dev-checks)
-5. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
+5. [How to Add New Devices to SIC] (#add-devices)
+6. [How to Work on Sphinx Documentation](#how-to-work-on-sphinx-documentation)
 
 # How to Create a Dev Environment
 
@@ -103,7 +104,7 @@ Most of these devices provide Python frameworks/SDKs along with examples for how
 
 Start with figuring out how to control the device using the device company's provided examples and SDK without worrying about SIC integration at first. Some basic things you should be able to implement are accessing the microphone and audio from the device, playing audio through the device, and getting the device to move or perform expressions.
 
-As you do this you'll probably figure out whether the software needs to run on the device itself or if it can be run locally. For example, if you have to plug in the device to make edits to a script, or upload the script to the device itself, it's likely the Python code must be ran on the device. Otherwise, if you can run scripts that connect to the device wirelessly, then you can run the code locally (solely on your device).
+As you do this you'll probably figure out whether the software needs to run on the device itself or if it can be run locally. For example, if you have to plug in the device to make edits to a script, or upload the script to the device itself, it's likely the Python code must be ran on the device. Otherwise, if you can run scripts that connect to the device wirelessly, then you can run the code locally (solely on your device). Being able to run the code locally makes development and the creation of the DeviceManager class simpler.
 
 Once you've figured out basic functionality, think about how to break the capabilities down into specific components. Most devices have at least a microphone and a speaker component. Other components may be the camera, LEDs, buttons, screens, gesture engine, etc. You don't have to go crazy creating a component for every possible capability in the SDK, but implement the ones mentioned if possible.
 
@@ -111,13 +112,13 @@ SIC organizes device components into either Sensors or Actuators. Sensors take i
 
 So for the Sensor components you will inherit from the SICSensor class, Actuators from the SICActuator class. You can find examples of these device components that have already been implemented under social-interaction-cloud/sic_framework/devices/common_<any device>.
 
-Create a new folder under devices titled common_<your_device>, this is where you'll put your device's components.
+In the social-interaction-cloud repo create a new folder under devices titled common_<your_device>, this is where you'll put your device's components.
 
 Creating each component will require you to at least implement on_message(), on_request(), and execute() functions, with additional helper functions as you see fit. You will also have to define SICMessage and SICRequest classes that each component will expect to receive.
 
 The difference between a SICMessage and a SICRequest is that a SICMessage is non-blocking whereas a SICRequest awaits a reply. The SICMessage route is better to use when the component is expecting a continuous stream of data as input (such as a camera stream) and it's not necessary to reply to each and every message, whereas the SICRequest route is better to use for one-off commands (such as asking the robot to perform a gesture, or change its expression). However this is a general rule and may not be consistently implemented across the codebase. Some implemented components have their message and request handlers expect the same input types and invoke the same behavior regardless, so it's kind of up to you how strictly you enforce the separation.
 
-Essentially you will be moving the code you used to figure out the basic functionality of the robot into these components.
+Essentially you will be organizing the code you used to figure out the basic functionality of the robot into these distinct components.
 
 In order to start the device and the components you'll need to create a DeviceManager class. The DeviceManager class manages the startup/shutdown of the device, and any other preparation that may need to be done (creating environments, installing SIC onto the device, etc.) to run the code. If the device code can be run locally, in the same environment as you develop, it may be a relatively simple class. 
 

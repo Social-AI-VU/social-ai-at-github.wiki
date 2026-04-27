@@ -95,6 +95,38 @@ Here are a list of things that devs should check before merging changes into the
 * Windows machines do not support Unix utilities like grep, awk, etc. so these should be avoided in any code.
 3. Make sure you edit `setup.py` of `social-interaction-cloud` if necessary to add entry points for services, extra packages, etc.
 
+# How to Add New Devices to SIC
+
+Each device (whether it be Nao, Alphamini, or the Franka arm) is unique in how we create a SIC interface for it. 
+
+Most of these devices provide Python frameworks/SDKs along with examples for how to control the device with Python code.
+
+Start with figuring out how to control the device using the device company's provided examples and SDK without worrying about SIC integration at first. Some basic things you should be able to implement are accessing the microphone and audio from the device, playing audio through the device, and getting the device to move or perform expressions.
+
+As you do this you'll probably figure out whether the software needs to run on the device itself or if it can be run locally. For example, if you have to plug in the device to make edits to a script, or upload the script to the device itself, it's likely the Python code must be ran on the device. Otherwise, if you can run scripts that connect to the device wirelessly, then you can run the code locally (solely on your device).
+
+Once you've figured out basic functionality, think about how to break the capabilities down into specific components. Most devices have at least a microphone and a speaker component. Other components may be the camera, LEDs, buttons, screens, gesture engine, etc. You don't have to go crazy creating a component for every possible capability in the SDK, but implement the ones mentioned if possible.
+
+SIC organizes device components into either Sensors or Actuators. Sensors take in data from the environment (e.g. microphone, camera, buttons) while Actuators make things happen (speakers, LEDs, gesture engine, etc.).
+
+So for the Sensor components you will inherit from the SICSensor class, Actuators from the SICActuator class. You can find examples of these device components that have already been implemented under social-interaction-cloud/sic_framework/devices/common_<any device>.
+
+Create a new folder under devices titled common_<your_device>, this is where you'll put your device's components.
+
+Creating each component will require you to at least implement on_message(), on_request(), and execute() functions, with additional helper functions as you see fit. You will also have to define SICMessage and SICRequest classes that each component will expect to receive.
+
+The difference between a SICMessage and a SICRequest is that a SICMessage is non-blocking whereas a SICRequest awaits a reply. The SICMessage route is better to use when the component is expecting a continuous stream of data as input (such as a camera stream) and it's not necessary to reply to each and every message, whereas the SICRequest route is better to use for one-off commands (such as asking the robot to perform a gesture, or change its expression). However this is a general rule and may not be consistently implemented across the codebase. Some implemented components have their message and request handlers expect the same input types and invoke the same behavior regardless, so it's kind of up to you how strictly you enforce the separation.
+
+Essentially you will be moving the code you used to figure out the basic functionality of the robot into these components.
+
+In order to start the device and the components you'll need to create a DeviceManager class. The DeviceManager class manages the startup/shutdown of the device, and any other preparation that may need to be done (creating environments, installing SIC onto the device, etc.) to run the code. If the device code can be run locally, in the same environment as you develop, it may be a relatively simple class. 
+
+Initially, just try to create as simple of a class as you can. Some devices might include extra functionality such as a "simulation" or stub mode (see Reachy mini). However, don't worry about such things until you've got the basic functionality working.
+
+To test that your implementation works you'll have to create demos. Within the sic_applications repo create a new folder demos/<your_device>.
+
+Follow the other demos for patterns on how to import and use the device within the application-side code.
+
 # How to Work on Sphinx Documentation
 
 1. Git clone the social-interaction-cloud repo

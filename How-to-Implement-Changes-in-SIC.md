@@ -100,7 +100,7 @@ Here are a list of things that devs should check before merging changes into the
 
 Before you begin you should follow [How to Create a Dev Environment](#how-to-create-a-dev-environment) and read through [Development Workflow for Adding Features in SIC](#development-workflow-for-adding-features-in-sic) to get an idea of the process.
 
-Each device (whether it be Nao, Alphamini, or the Franka arm) is unique in how we create a SIC interface for it. 
+Each device (whether it be Nao, Alphamini, or the Franka arm) is unique in how exactly we've created a SIC interface for it, however each consists of a SIC DeviceManager and a collection of SIC Components. 
 
 Most of these devices provide Python frameworks/SDKs along with examples for how to control the device with Python code.
 
@@ -116,15 +116,15 @@ So for the Sensor components you will inherit from the SICSensor class, Actuator
 
 In the social-interaction-cloud repo create a new folder under devices titled common_<your_device>, this is where you'll put your device's components.
 
-Creating each component will require you to at least implement on_message(), on_request(), and execute() functions, with additional helper functions as you see fit. You will also have to define SICMessage and SICRequest classes that each component will expect to receive.
+Creating each component will require you to at least implement on_message(), on_request(), and execute() functions, with additional helper functions as you see fit. You will also have to define SICMessage and SICRequests that each component will expect to receive.
 
-The difference between a SICMessage and a SICRequest is that a SICMessage is non-blocking whereas a SICRequest awaits a reply. The SICMessage route is better to use when the component is expecting a continuous stream of data as input (such as a camera stream) and it's not necessary to reply to each and every message, whereas the SICRequest route is better to use for one-off commands (such as asking the robot to perform a gesture, or change its expression). However this is a general rule and may not be consistently implemented across the codebase. Some implemented components have their message and request handlers expect the same input types and invoke the same behavior regardless, so it's kind of up to you how strictly you enforce the separation.
+The difference between a SICMessage and a SICRequest is that a SICMessage is non-blocking whereas a SICRequest awaits a reply. The SICMessage route is better to use when the component is expecting a continuous stream of messages as input (such as a camera feed) and it's not necessary to reply to each and every message, whereas the SICRequest route is better to use for one-off commands (such as asking the robot to perform a gesture, or change its expression). However this is a general rule and may not be consistently implemented across the codebase. Some implemented components have their message and request handlers expect the same input types and invoke the same behavior regardless, so it's kind of up to you how strictly you enforce the separation.
 
 Essentially you will be organizing the code you used to figure out the basic functionality of the robot into these distinct components.
 
-In order to start the device and the components you'll need to create a DeviceManager class. The DeviceManager class manages the startup/shutdown of the device, and any other preparation that may need to be done (creating environments, installing SIC onto the device, etc.) to run the code. If the device code can be run locally, in the same environment as you develop, it may be a relatively simple class. 
+In order to start the device and the components you'll need to create a DeviceManager class. The DeviceManager class manages the startup/shutdown of the device, and any other preparation that may need to be done to run the code (creating environments, installing SIC onto the device, etc.). If the device code can be run locally, it may be a relatively simple class. 
 
-Initially, just try to create as simple of a class as you can. Some devices might include extra functionality such as a "simulation" or stub mode (see Reachy mini). However, don't worry about such things until you've got the basic functionality working.
+Initially, just try to create as simple of a DeviceManager implementation as you can. Some devices might include extra functionality such as a "simulation" or stub mode (see Reachy mini). However, don't worry about such things until you've got the basic functionality working.
 
 To test that your implementation works you'll have to create demos. Within the sic_applications repo create a new folder demos/<your_device>.
 
